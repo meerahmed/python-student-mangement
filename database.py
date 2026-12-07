@@ -18,7 +18,7 @@ database = os.getenv("DB_DATABASE")
 DATABASE_URL = f"{driver}://{username}:{password}{host}:{port}/{database}"
 
 engine = create_engine(DATABASE_URL)
-sessionLocal = sessionmaker(autoCommit = False, autoflush=False, bind=engine)
+sessionLocal = sessionmaker(autocommit = False, autoflush=False, bind=engine)
 Base = declarative_base()
 
-print(DATABASE_URL)
+# print(DATABASE_URL)

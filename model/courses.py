@@ -1,7 +1,7 @@
 from database import Base
 from sqlalchemy import Column,Integer,Float,String,ForeignKey
 from sqlalchemy.orm import relationship
-
+import logging  
 class Courses(Base):
     __tablename__ = "courses"
     id              = Column(Integer, primary_key=True, autoincrement=True)
@@ -12,4 +12,5 @@ class Courses(Base):
 
     student = relationship("Student", back_populates="courses")
 
+logging.debug("hello")
 
