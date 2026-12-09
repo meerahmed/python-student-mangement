@@ -66,5 +66,20 @@ def update_student(roll:str, student_update:StudentUpdate):
             status_code=status.HTTP_400_BAD_REQUEST
         )
 
+@router.delete("/student/{roll}", status_code=status.HTTP_200_OK)
+def delete_student(roll:str):
+    service = StudentService()
+    try:
+        student = service.delete_student(roll)
+        return {
+            "message": "Student deleted successfully",
+            "student": student
+        }
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail=str(e)
+        )
+
 
 

@@ -33,7 +33,7 @@ class StudentService:
         result = self.repository.get_all_students()
         return result
 
-    def update_student(self,roll:str, student_update:StudentUpdate):
+    def update_student(self, roll:str, student_update:StudentUpdate):
         data = student_update.model_dump(exclude_unset=True, exclude_none=True)
         db_object = self.repository.update_student(roll, data)
         return StudentResponse.model_validate(db_object)
@@ -41,6 +41,14 @@ class StudentService:
     def get_student_roll(self, roll:str):
         result = self.repository.get_student_roll(roll)
         return result
+
+    def delete_student(self, roll:str):
+        student = self.repository.deleteStudent(roll)
+
+        if not student:
+            raise ValueError("Student Not Found")
+        
+        return student
 
     
 

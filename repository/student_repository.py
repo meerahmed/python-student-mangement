@@ -46,6 +46,15 @@ class StudentRepository:
         self.connection.commit()
         self.connection.refresh(exitsStudent)
         return exitsStudent
+
+    def deleteStudent(self, roll:str):
+        existStudent = self.connection.query(Student).filter(Student.roll == roll).first()
+        
+        if existStudent:
+            self.connection.delete(existStudent)
+            self.connection.commit()
+        
+        return existStudent
         
 
 
